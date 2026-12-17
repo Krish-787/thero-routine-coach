@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THERŌ Routine Coach</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="wrap topbar"><a class="logo" href="#">THERŌ</a><nav><button class="nav active" data-tab="coach">Routine coach</button><button class="nav" data-tab="products">Products</button><button class="nav" data-tab="insights">Insights</button></nav></div></header>
+<main class="wrap">
+<section id="coach" class="tab-pane">
+  <div class="hero"><div><p class="eyebrow">A ROUTINE THAT FITS REAL LIFE</p><h1>Three products.<br>Not twelve.</h1><p class="lead">Answer six quick questions. Get a simple grooming routine that fits your skin, beard and schedule.</p></div><div class="hero-art"><span>THERŌ</span><div class="bottle b1"></div><div class="bottle b2"></div><div class="bottle b3"></div></div></div>
+  <div class="panel" id="quiz-panel"><div class="progress"><span id="progress-fill"></span></div><div id="question"></div><div class="actions"><button id="back" class="btn secondary" hidden>Back</button></div></div>
+  <div id="result" hidden></div>
+</section>
+<section id="products" class="tab-pane" hidden><div class="section-head"><p class="eyebrow">THE SHELF</p><h2>Simple essentials</h2><p>Illustrative product types and sample INR prices.</p></div><div class="product-grid">{% for key,p in catalog.items() %}<article class="product-card"><div class="product-art art-{{ loop.index }}"><span>THERŌ</span></div><div class="product-info"><h3>{{ p.name }}</h3><p>{{ p.benefit }} · {{ p.size }}</p><strong>₹{{ p.price }}</strong></div></article>{% endfor %}</div></section>
+<section id="insights" class="tab-pane" hidden><div class="section-head"><p class="eyebrow">OVERVIEW</p><h2>Customer insights</h2><p>Live totals from assessments completed in this app.</p></div><div class="stats"><div class="stat"><span>Assessments</span><b id="stat-count">0</b></div><div class="stat"><span>Average starter set</span><b id="stat-average">₹0</b></div><div class="stat"><span>Top concern</span><b id="stat-top">—</b></div></div><div class="panel"><h3>Concerns by assessment</h3><div id="concern-chart" class="bars"></div></div></section>
+<footer>THERŌ Routine Coach · Portfolio concept · Sample product data · Not medical advice.</footer>
+</main>
+<script>const QUESTIONS={{ questions|tojson }};const CATALOG={{ catalog|tojson }};</script><script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
